@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>TalkieJS · Vanilla JS sample</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <!--
+      This sample uses the built library directly, with no bundler.
+      Run `npm run build` at the repository root first, then serve the
+      repository root over HTTP(S), e.g. `npx serve .` and open
+      /samples/vanilla/. (Opening this file via file:// will not work
+      because ES modules need an HTTP origin.)
+    -->
+    <script type="importmap">
+      {
+        "imports": {
+          "talkiejs": "../../dist/index.js"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <main class="page">
+      <header class="hero">
+        <span class="badge">Vanilla JS · no bundler</span>
+        <h1>TalkieJS core in a plain HTML page</h1>
+        <p>
+          The framework-agnostic core has zero runtime dependencies. This page
+          speaks, listens, matches voice commands, and mocks an API response —
+          all through the <code>talkiejs</code> ESM build.
+        </p>
+      </header>
+
+      <div class="grid">
+        <section class="card" aria-labelledby="speak-title">
+          <div class="card-head">
+            <h2 id="speak-title">1 · Speak</h2>
+            <span id="state-pill" class="pill">Idle</span>
+          </div>
+
+          <label class="field" for="text-input">Text to speak</label>
+          <textarea id="text-input" rows="4" maxlength="2000">Hello from the vanilla TalkieJS sample! I can speak any text you type, in any voice your browser provides.</textarea>
+
+          <label class="field" for="voice-select">Voice</label>
+          <select id="voice-select">
+            <option value="">Auto (browser default)</option>
+          </select>
+
+          <div class="row">
+            <label class="range">
+              <span>Rate <output id="rate-out">1.00</output></span>
+              <input id="rate" type="range" min="0.5" max="2" step="0.05" value="1" />
+            </label>
+            <label class="range">
+              <span>Pitch <output id="pitch-out">1.00</output></span>
+              <input id="pitch" type="range" min="0" max="2" step="0.05" value="1" />
+            </label>
+          </div>
+
+          <div class="row">
+            <button id="speak-btn" class="btn btn-primary" type="button">Speak</button>
+            <button id="pause-btn" class="btn" type="button" disabled>Pause</button>
+            <button id="resume-btn" class="btn" type="button" disabled>Resume</button>
+            <button id="stop-btn" class="btn btn-ghost" type="button" disabled>Stop</button>
+          </div>
+          <p id="speech-error" class="alert" role="alert" hidden></p>
+        </section>
+
+        <section class="card" aria-labelledby="voice-title">
+          <div class="card-head">
+            <h2 id="voice-title">2 · Talk to your API</h2>
+            <span id="mic-pill" class="pill">Not listening</span>
+          </div>
+          <p class="muted">
+            Try saying: “What's the weather in Tokyo?”, “Add water the plants to
+            my todo list”, “Read my todo list”, “Tell me a joke”, or “Help”.
+          </p>
+
+          <div class="row">
+            <button id="mic-btn" class="btn btn-mic" type="button">
+              🎙️ Ask with your voice
+            </button>
+          </div>
+
+          <form id="text-form" class="row">
+            <input
+              id="command-input"
+              type="text"
+              placeholder="No mic? Type a command and press Enter…"
+              aria-label="Type a command"
+              autocomplete="off"
+            />
+            <button class="btn" type="submit">Run</button>
+          </form>
+
+          <div id="interim" class="interim" aria-live="polite">
+            Transcript and interim recognition results appear here.
+          </div>
+          <p id="recognition-error" class="alert" role="alert" hidden></p>
+
+          <h3 class="subheading">Command log</h3>
+          <ol id="log" class="log" aria-live="polite"></ol>
+        </section>
+      </div>
+
+      <section class="card support" aria-labelledby="support-title">
+        <div class="card-head">
+          <h2 id="support-title">Live support check</h2>
+          <span id="voices-count" class="pill">0 voices</span>
+        </div>
+        <div id="support-grid" class="support-grid"></div>
+        <p id="support-notes" class="muted small"></p>
+      </section>
+
+      <footer class="footer">
+        Built with <code>new Talkie()</code> from <code>talkiejs</code>. Serve
+        over HTTPS or localhost for microphone access.
+      </footer>
+    </main>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

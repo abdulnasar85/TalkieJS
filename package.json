@@ -1,0 +1,81 @@
+{
+  "name": "talkiejs",
+  "version": "2.0.0",
+  "description": "Voice/API interactive system for the web. Convert speech to commands and API responses to speech with React hooks, components, and a framework-agnostic core.",
+  "keywords": [
+    "speech",
+    "speech-synthesis",
+    "speech-recognition",
+    "text-to-speech",
+    "voice",
+    "react",
+    "hooks",
+    "web-speech-api",
+    "voice-assistant",
+    "accessibility"
+  ],
+  "author": "Mohamed Abdul Nasar <abdul.nasar85@gmail.com>",
+  "license": "MIT",
+  "homepage": "https://github.com/abdulnasar85/TalkieJS#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/abdulnasar85/TalkieJS.git"
+  },
+  "bugs": {
+    "url": "https://github.com/abdulnasar85/TalkieJS/issues"
+  },
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/types/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./react": {
+      "types": "./dist/types/react/index.d.ts",
+      "import": "./dist/react.js",
+      "require": "./dist/react.cjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "docs"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "dev": "vite --config vite.demo.config.ts",
+    "build": "node -e \"require('node:fs').rmSync('dist', { recursive: true, force: true })\" && npm run build:types && npm run build:lib",
+    "build:types": "tsc -p tsconfig.build.json",
+    "build:lib": "vite build --config vite.lib.config.ts",
+    "build:demo": "vite build --config vite.demo.config.ts",
+    "preview": "vite preview --config vite.demo.config.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "peerDependencies": {
+    "react": ">=18.0.0"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.4",
+    "vitest": "^5.1.2"
+  }
+}

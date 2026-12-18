@@ -1,0 +1,16 @@
+node_modules/
+dist/
+demo/dist/
+*.tsbuildinfo
+.DS_Store
+npm-debug.log*
+.vite/
+coverage/
+.vercel/
+*.tgz
+samples/nextjs/.next/
+samples/nextjs/out/
+samples/nextjs/node_modules/
+samples/nextjs/next-env.d.ts
+samples/react-vite/dist/
+samples/react-vite/node_modules/
